@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1700" viewBox="0 0 1600 1700">
+  <rect width="1600" height="1700" fill="#fafafa"/>
+  <rect x="100" y="100" width="1400" height="1500" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="24"/>
+  <text x="800" y="800" font-family="Inter, sans-serif" font-size="44" font-weight="700" fill="#141414" text-anchor="middle">Customize Your AI</text>
+  <text x="800" y="860" font-family="Inter, sans-serif" font-size="24" fill="#565656" text-anchor="middle">Resume, job description, custom prompts</text>
+  <rect x="600" y="940" width="400" height="80" fill="#ffcf21" rx="12"/>
+  <text x="800" y="982" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">View Demo</text>
+</svg>

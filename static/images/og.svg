@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fafafa"/>
+  <rect x="50" y="50" width="1100" height="530" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="24"/>
+  <text x="600" y="320" font-family="Inter, sans-serif" font-size="48" font-weight="700" fill="#141414" text-anchor="middle">CTRLpotato</text>
+  <text x="600" y="380" font-family="Inter, sans-serif" font-size="24" fill="#565656" text-anchor="middle">Real-Time AI Interview Assistant</text>
+  <rect x="450" y="430" width="300" height="60" fill="#ffcf21" rx="12"/>
+  <text x="600" y="463" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">Download CTRLpotato</text>
+</svg>

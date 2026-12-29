@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1920" viewBox="0 0 1920 1920">
+  <rect width="1920" height="1920" fill="#fafafa"/>
+  <rect x="100" y="100" width="1720" height="1720" fill="#ffffff" stroke="#e5e5e5" stroke-width="2" rx="24"/>
+  <text x="960" y="900" font-family="Inter, sans-serif" font-size="44" font-weight="700" fill="#141414" text-anchor="middle">Mobile Mirror</text>
+  <text x="960" y="960" font-family="Inter, sans-serif" font-size="24" fill="#565656" text-anchor="middle">Phone as second screen</text>
+  <rect x="760" y="1040" width="400" height="80" fill="#ffcf21" rx="12"/>
+  <text x="960" y="1082" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#161616" text-anchor="middle">View Demo</text>
+</svg>

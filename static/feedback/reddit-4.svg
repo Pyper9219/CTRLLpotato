@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="164" viewBox="0 0 486 164">
+  <rect width="486" height="164" fill="#ffffff" stroke="#e5e5e5" stroke-width="1" rx="12"/>
+  <rect x="40" y="36" width="128" height="92" fill="#f5f5f5" rx="8"/>
+  <text x="104" y="82" font-family="Inter, sans-serif" font-size="14" fill="#141414" text-anchor="middle">🤖</text>
+  <text x="188" y="40" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#141414">Reddit User</text>
+  <text x="188" y="72" font-family="Inter, sans-serif" font-size="14" fill="#565656">"Best interview tool I've used"</text>
+  <text x="386" y="40" font-family="Inter, sans-serif" font-size="14" fill="#ff4500">Reddit</text>
+</svg>

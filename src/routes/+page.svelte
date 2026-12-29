@@ -22,12 +22,12 @@
 	<meta property="og:title" content="AI Interview Assistant for Live Interviews | CTRLpotato" />
 	<meta property="og:description" content="Real-time AI interview assistant for live interviews and coding tests. Get structured answers from audio, screenshots, or selected text." />
 	<meta property="og:url" content="https://www.ctrlpotato.com/" />
-	<meta property="og:image" content="https://www.ctrlpotato.com/images/og.jpg" />
+	<meta property="og:image" content="https://www.ctrlpotato.com/images/og.svg" />
 	<meta property="og:image:alt" content="CTRLpotato - real-time AI interview assistant" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="AI Interview Assistant for Live Interviews | CTRLpotato" />
 	<meta name="twitter:description" content="Real-time AI interview assistant for live interviews and coding tests. Get structured answers from audio, screenshots, or selected text." />
-	<meta name="twitter:image" content="https://www.ctrlpotato.com/images/og.jpg" />
+	<meta name="twitter:image" content="https://www.ctrlpotato.com/images/og.svg" />
 </svelte:head>
 
 <style>
@@ -1319,10 +1319,8 @@
 
 <section class="app-showcase-section">
 	<div class="app-showcase-backdrop">
-		<video class="app-demo-video" loop muted playsinline preload="none" poster="/video/app-demo-poster.webp" aria-label="CTRLpotato app demo showing real-time interview assistance">
-			<source src="/video/app-demo.webm" type="video/webm" />
-			<source src="/video/app-demo.mp4" type="video/mp4" />
-		</video>
+		<img class="app-demo-video" loop muted playsinline preload="none" poster="/video/app-demo-poster.svg" aria-label="CTRLpotato app demo showing real-time interview assistance" alt="CTRLpotato app demo" />
+		 />
 	</div>
 	<div class="demo-value-props">
 		<h3 class="value-props-title">Real-time help, <span class="highlight">just for you.</span></h3>
@@ -1360,10 +1358,8 @@
 	<div class="workflow-grid">
 		<div class="workflow-step">
 			<div class="workflow-visual">
-				<video class="workflow-video" loop muted playsinline preload="none" poster="/video/assessment-poster.webp" aria-label="Video demonstrating online assessment workflow with screenshot capture and AI answer">
-					<source src="/video/assessment.webm" type="video/webm" />
-					<source src="/video/assessment.mp4" type="video/mp4" />
-				</video>
+				<img class="workflow-video" loop muted playsinline preload="none" poster="/video/assessment-poster.svg" aria-label="Video demonstrating online assessment workflow" alt="Online assessment workflow" />
+				 />
 			</div>
 			<div class="workflow-description">
 				<h3>📸 Ace Online Assessments</h3>
@@ -1378,18 +1374,14 @@
 				<p class="workflow-detail">Scan a QR code to connect. Trigger screenshots, ask AI, and read answers — all from your phone.</p>
 			</div>
 			<div class="workflow-visual">
-				<video class="workflow-video" loop muted playsinline preload="none" poster="/video/mirroring-poster.webp" aria-label="Video demonstrating mobile mirror feature for stealth operation">
-					<source src="/video/mirroring.webm" type="video/webm" />
-					<source src="/video/mirroring.mp4" type="video/mp4" />
-				</video>
+				<img class="workflow-video" loop muted playsinline preload="none" poster="/video/mirroring-poster.svg" aria-label="Mobile mirror feature" alt="Mobile mirror" />
+				 />
 			</div>
 		</div>
 		<div class="workflow-step">
 			<div class="workflow-visual">
-				<video class="workflow-video" loop muted playsinline preload="none" poster="/video/customize-poster.webp" aria-label="Video demonstrating AI customization with resume and custom prompts">
-					<source src="/video/customize.webm" type="video/webm" />
-					<source src="/video/customize.mp4" type="video/mp4" />
-				</video>
+				<img class="workflow-video" loop muted playsinline preload="none" poster="/video/customize-poster.svg" aria-label="AI customization" alt="AI customization" />
+				 />
 			</div>
 			<div class="workflow-description">
 				<h3>Customize Your AI</h3>
@@ -1448,7 +1440,7 @@
 		</ul>
 	</div>
 	<div class="feature-content">
-		<video class="feature-media" controls loop muted playsinline preload="none" src="/video/ai-engine.mp4" aria-label="Video for Switch Between Top-Tier AI Models"></video>
+		<img class="feature-media" controls loop muted playsinline preload="none" src="/video/ai-engine.svg" aria-label="AI Engine" alt="AI Engine" />
 	</div>
 </section>
 
@@ -1482,20 +1474,20 @@
 	<div class="proof-bento-grid">
 		<div class="proof-card">
 			<div class="proof-image-wrapper">
-				<img src="/feedback/x-mirror.webp" alt="Redacted X message" class="proof-image" loading="lazy" />
+				<img src="/feedback/x-mirror.svg" alt="Redacted X message" class="proof-image" loading="lazy" />
 				<div class="proof-platform-overlay"><span class="platform-badge">𝕏</span></div>
 			</div>
 		</div>
 		<div class="proof-card">
 			<div class="proof-image-wrapper">
-				<img src="/feedback/reddit-3.webp" alt="Redacted Reddit message" class="proof-image" loading="lazy" />
-				<div class="proof-platform-overlay"><img src="/feedback/reddit-logo.png" alt="Reddit" class="platform-logo" /></div>
+				<img src="/feedback/reddit-3.svg" alt="Redacted Reddit message" class="proof-image" loading="lazy" />
+				<div class="proof-platform-overlay"><img src="/feedback/reddit-logo.svg" alt="Reddit" class="platform-logo" /></div>
 			</div>
 		</div>
 		<div class="proof-card">
 			<div class="proof-image-wrapper">
-				<img src="/feedback/reddit-4.webp" alt="Redacted Reddit message" class="proof-image" loading="lazy" />
-				<div class="proof-platform-overlay"><img src="/feedback/reddit-logo.png" alt="Reddit" class="platform-logo" /></div>
+				<img src="/feedback/reddit-4.svg" alt="Redacted Reddit message" class="proof-image" loading="lazy" />
+				<div class="proof-platform-overlay"><img src="/feedback/reddit-logo.svg" alt="Reddit" class="platform-logo" /></div>
 			</div>
 		</div>
 	</div>
