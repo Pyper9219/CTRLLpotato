@@ -1,0 +1,81 @@
+<section id="pricing">
+	<h2>Pricing</h2>
+	<p>Start free. Pay when the interview gets real. Choose a subscription for your job search or a one-time pass for interview week.</p>
+	<div class="pricing-grid">
+		<div class="pricing-card">
+			<h3 class="plan-name">Free</h3>
+			<p class="plan-price">$0</p>
+			<p class="plan-billing">/mo Forever free.</p>
+			<p class="plan-description">Try CTRLpotato for free — 10 Ask AI answers and 20 minutes of listening.</p>
+			<ul class="plan-features">
+				<li>10 Ask AI answers</li>
+				<li>20 minutes of live transcription</li>
+				<li class="not-included">Autopilot</li>
+				<li class="not-included">Mobile Mirror</li>
+				<li class="not-included">Premium AI models</li>
+			</ul>
+			<button class="plan-cta secondary">Start Free Trial →</button>
+		</div>
+		{#if pricingPlan === 'lite'}
+			<div class="pricing-card">
+				<h3 class="plan-name">Lite</h3>
+				<p class="plan-price">$29</p>
+				<p class="plan-billing">/mo Billed monthly. Cancel anytime.</p>
+				<p class="plan-description">Get help on demand while you prepare.</p>
+				<ul class="plan-features">
+					<li>Ask AI about a screenshot, text or audio</li>
+					<li>Ask AI on standard models without spending premium credits</li>
+					<li>30 hours of live transcription per month</li>
+					<li>Personalize answers with your resume and review session debriefs</li>
+					<li class="not-included">Autopilot</li>
+					<li class="not-included">Mobile Mirror</li>
+					<li class="not-included">Premium AI models</li>
+				</ul>
+				<button class="plan-cta">Start Lite — $29/mo →</button>
+			</div>
+			<div class="pricing-card">
+				<h3 class="plan-name">Pro</h3>
+				<p class="plan-price">$59</p>
+				<p class="plan-billing">/mo $69 — $177 billed quarterly. Cancel anytime.</p>
+				<p class="plan-description">Get hands-free answers as questions come up.</p>
+				<ul class="plan-features">
+					<li>Everything in Lite, plus automatic answers and follow-ups</li>
+					<li>2 hours of Advanced Autopilot for full answers and code each month</li>
+					<li>180 monthly credits for premium Ask AI models</li>
+					<li>Read answers and control the app from your phone</li>
+					<li>60 hours per month for Standard Autopilot and live transcription combined</li>
+				</ul>
+				<button class="plan-cta">Start Pro — $59/mo →</button>
+			</div>
+		{:else}
+			<div class="pricing-card">
+				<h3 class="plan-name">Pro</h3>
+				<p class="plan-price">$59</p>
+				<p class="plan-billing">/mo $69 — $177 billed quarterly. Cancel anytime.</p>
+				<p class="plan-description">Get hands-free answers as questions come up.</p>
+				<ul class="plan-features">
+					<li>Advanced Autopilot sees and understands your screen in real time</li>
+					<li>Get live feedback on factual or technical mistakes</li>
+					<li>Follow accents and noisy conversations more accurately in 32 languages</li>
+					<li>4 hours of faster Advanced Autopilot per month</li>
+					<li>430 monthly credits for premium Ask AI models</li>
+				</ul>
+				<button class="plan-cta">Start Pro — $59/mo →</button>
+			</div>
+			<div class="pricing-card featured">
+				<h3 class="plan-name">MAX</h3>
+				<p class="plan-price">$149</p>
+				<p class="plan-billing">/mo Billed monthly. Cancel anytime.</p>
+				<p class="plan-description">AI assistance that understands more than just the conversation.</p>
+				<ul class="plan-features">
+					<li>Advanced Autopilot sees and understands your screen in real time</li>
+					<li>Get live feedback on factual or technical mistakes</li>
+					<li>Follow accents and noisy conversations more accurately in 32 languages</li>
+					<li>4 hours of faster Advanced Autopilot per month</li>
+					<li>430 monthly credits for premium Ask AI models</li>
+				</ul>
+				<button class="plan-cta">Start MAX — $149/mo →</button>
+			</div>
+		{/if}
+	</div>
+</section>

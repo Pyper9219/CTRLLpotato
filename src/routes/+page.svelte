@@ -1722,16 +1722,21 @@
 <section id="pricing">
 	<h2>Pricing</h2>
 	<p>Start free. Pay when the interview gets real. Choose a subscription for your job search or a one-time pass for interview week.</p>
-	<div class="pricing-toggle">
-		<label class="pricing-toggle-label">
-			<input type="radio" name="plan-type" value="lite" checked onchange={() => pricingPlan = 'lite'} />
-			<div class="toggle-pill">
-				<div class="toggle-option {pricingPlan === 'lite' ? 'active' : ''}">Lite</div>
-				<div class="toggle-option {pricingPlan === 'pro' ? 'active' : ''}">Pro</div>
-			</div>
-		</label>
-	</div>
 	<div class="pricing-grid">
+		<div class="pricing-card">
+			<h3 class="plan-name">Free</h3>
+			<p class="plan-price">$0</p>
+			<p class="plan-billing">/mo Forever free.</p>
+			<p class="plan-description">Try CTRLpotato for free — 10 Ask AI answers and 20 minutes of listening.</p>
+			<ul class="plan-features">
+				<li>10 Ask AI answers</li>
+				<li>20 minutes of live transcription</li>
+				<li class="not-included">Autopilot</li>
+				<li class="not-included">Mobile Mirror</li>
+				<li class="not-included">Premium AI models</li>
+			</ul>
+			<button class="plan-cta secondary">Start Free Trial →</button>
+		</div>
 		{#if pricingPlan === 'lite'}
 			<div class="pricing-card">
 				<h3 class="plan-name">Lite</h3>
@@ -1770,11 +1775,11 @@
 				<p class="plan-billing">/mo $69 — $177 billed quarterly. Cancel anytime.</p>
 				<p class="plan-description">Get hands-free answers as questions come up.</p>
 				<ul class="plan-features">
-					<li>Everything in Lite, plus automatic answers and follow-ups</li>
-					<li>2 hours of Advanced Autopilot for full answers and code each month</li>
-					<li>180 monthly credits for premium Ask AI models</li>
-					<li>Read answers and control the app from your phone</li>
-					<li>60 hours per month for Standard Autopilot and live transcription combined</li>
+					<li>Advanced Autopilot sees and understands your screen in real time</li>
+					<li>Get live feedback on factual or technical mistakes</li>
+					<li>Follow accents and noisy conversations more accurately in 32 languages</li>
+					<li>4 hours of faster Advanced Autopilot per month</li>
+					<li>430 monthly credits for premium Ask AI models</li>
 				</ul>
 				<button class="plan-cta">Start Pro — $59/mo →</button>
 			</div>
@@ -1794,47 +1799,7 @@
 			</div>
 		{/if}
 	</div>
-	<div class="pricing-card">
-		<h3 class="plan-name">7-day passes</h3>
-		<div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
-			<div style="flex: 1; min-width: 200px; border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; padding: 20px;">
-				<h4 style="margin: 0 0 8px 0; font-size: 16px;">Sprint Pass</h4>
-				<p style="margin: 0 0 12px 0; font-size: 13px; color: #565656;">One week of Pro — Hands-free interview help for one week.</p>
-				<p style="margin: 0 0 16px 0; font-size: 18px; font-weight: 800; color: #141414;">$39 once</p>
-				<ul class="plan-features" style="font-size: 12px;">
-					<li>7 days of access. No renewal.</li>
-					<li>Pro features, including Autopilot and Mobile Mirror</li>
-					<li>1 hour of Advanced Autopilot</li>
-					<li>180 premium Ask AI credits for the week</li>
-				</ul>
-				<button class="plan-cta" style="width: 100%;">Get Sprint Pass — $39 →</button>
-			</div>
-			<div style="flex: 1; min-width: 200px; border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; padding: 20px;">
-				<h4 style="margin: 0 0 8px 0; font-size: 16px;">MAX Pass</h4>
-				<p style="margin: 0 0 12px 0; font-size: 13px; color: #565656;">One week of MAX — AI assistance that understands more than just the conversation.</p>
-				<p style="margin: 0 0 16px 0; font-size: 18px; font-weight: 800; color: #141414;">$79 once</p>
-				<ul class="plan-features" style="font-size: 12px;">
-					<li>7 days of access. No renewal.</li>
-					<li>Advanced Autopilot sees and understands your screen in real time</li>
-					<li>Premium speech recognition in 32 languages</li>
-					<li>2 hours of Advanced Autopilot for the week</li>
-					<li>180 premium Ask AI credits for the week</li>
-				</ul>
-				<button class="plan-cta" style="width: 100%;">Get MAX Pass — $79 →</button>
-			</div>
-		</div>
-		<p style="font-size: 13px; color: #565656; margin: 0 0 16px 0;">Passes do not renew.</p>
-		<a href="/reviews" class="plan-cta secondary" style="display: inline-block;">See full feature comparison →</a>
-	</div>
-	<div class="footnotes">
-		<div><strong>Refunds</strong> — Request a refund within 7 days. See eligibility.</div>
-		<div><strong>Advanced time</strong> — Time counts while listening, even during silence.</div>
-		<div><strong>Billing</strong> — Cancel subscriptions anytime. Passes end after 7 days.</div>
-		<div><strong>Questions?</strong> <a href="mailto:hello@ctrlpotato.com">hello@ctrlpotato.com</a></div>
-	</div>
-</section>
-
-<section class="review-library">
+</section><section class="review-library">
 	<div class="review-library-heading">
 		<div>
 			<span class="review-library-kicker">Hands-on product research</span>
