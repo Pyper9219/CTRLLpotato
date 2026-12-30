@@ -1735,7 +1735,7 @@
 				<li class="not-included">Mobile Mirror</li>
 				<li class="not-included">Premium AI models</li>
 			</ul>
-			<button class="plan-cta secondary">Start Free Trial →</button>
+			<button class="plan-cta secondary" onclick={() => window.location.href = '/answer-generator'}>Start Free Trial →</button>
 		</div>
 		{#if pricingPlan === 'lite'}
 			<div class="pricing-card">
