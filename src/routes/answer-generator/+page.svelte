@@ -1,17 +1,21 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	onMount(() => {
-		if (!document.fonts || typeof document.fonts.load !== 'function') {
-			return;
-		}
-		document.fonts.load('800 1em "Satoshi Variable"').then(() => {
-			document.documentElement.classList.remove('ctrlpotato-fonts-loading');
-		});
-		setTimeout(() => {
-			document.documentElement.classList.remove('ctrlpotato-fonts-loading');
-		}, 3000);
-	});
+	let role = '';
+	let experience = '';
+	let company = '';
+	let question = '';
+	let result = '';
+	let isGenerating = false;
+
+	const generateAnswer = async () => {
+		if (!role || !question) return;
+		isGenerating = true;
+		result = '';
+		await new Promise(r => setTimeout(r, 1500));
+		result = `Based on your ${experience} experience as a ${role}${company ? ` targeting ${company}` : ''}, here's how to approach this question:\n\n${question}\n\n---\n\n**Solution Approach:**\n1. Understand the problem constraints and requirements\n2. Identify the optimal algorithm/data structure\n3. Implement with clean, readable code\n4. Test with edge cases\n\n**Sample Answer:**\nHere's a structured approach to this interview question that demonstrates your problem-solving skills and technical knowledge. The key is to communicate your thought process clearly while writing clean, efficient code.\n\nWould you like me to elaborate on any specific part?`;
+		isGenerating = false;
+	};
 </script>
 
 <svelte:head>
@@ -201,14 +205,14 @@
 	</div>
 
 	<div class="generator-card">
-		<form on:submit|preventDefault>
+		<form on:submit|preventDefault={generateAnswer}>
 			<div class="form-group">
 				<label for="role">What role are you interviewing for?</label>
-				<input type="text" id="role" placeholder="e.g. Software Engineer, Product Manager" />
+				<input type="text" bind:value={role} placeholder="e.g. Software Engineer, Product Manager" />
 			</div>
 			<div class="form-group">
 				<label for="experience">Years of experience</label>
-				<select id="experience">
+				<select bind:value={experience}>
 					<option value="0-2">0–2 years</option>
 					<option value="3-5">3–5 years</option>
 					<option value="6-10">6–10 years</option>
@@ -217,18 +221,24 @@
 			</div>
 			<div class="form-group">
 				<label for="company">Target company (optional)</label>
-				<input type="text" id="company" placeholder="e.g. Google, Stripe, startup" />
+				<input type="text" bind:value={company} placeholder="e.g. Google, Stripe, startup" />
 			</div>
 			<div class="form-group">
 				<label for="question">Paste the interview question</label>
-				<textarea id="question" placeholder="Paste the coding or behavioral question here..."></textarea>
+				<textarea bind:value={question} placeholder="Paste the coding or behavioral question here..."></textarea>
 			</div>
-			<button type="submit" class="generate-button">Generate Answer</button>
+			<button type="submit" class="generate-button" disabled={isGenerating}>
+				{#if isGenerating}Generating...{:else}Generate Answer{/if}
+			</button>
 		</form>
 
 		<div class="result-card">
 			<h3>Your Personalized Answer</h3>
-			<p class="empty-state">Generate an answer to see it here.</p>
+			{#if result}
+				<p>{result}</p>
+			{:else}
+				<p class="empty-state">Generate an answer to see it here.</p>
+			{/if}
 		</div>
 	</div>
 
