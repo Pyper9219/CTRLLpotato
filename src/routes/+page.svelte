@@ -1,6 +1,96 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
+	let activeFeature = 0;
+	let openFaq: number | null = null;
+
+	const features = [
+		{
+			title: 'Switch Between Top-Tier AI Models',
+			desc: 'Switch between Claude Opus 5.5, Sonnet 5.5, GPT-5.6 Sol, GPT-4.1, Gemini 3.1 Pro, Gemini 3.8 Flash, GPT OSS 120b and more. Pick the model that’s best suited for speed, reasoning, or creativity, right from the app.',
+			media: '/video/ai-engine.svg',
+			mediaLabel: 'AI Models dashboard'
+		},
+		{
+			title: 'Invisible in Task Manager & Activity Monitor',
+			desc: 'CTRLpotato runs completely hidden — no tray icon, no process name, no trace in Task Manager or Activity Monitor. Your interview assistance stays completely invisible to anyone watching your screen.',
+			media: '/video/stealth.svg',
+			mediaLabel: 'Stealth mode interface'
+		},
+		{
+			title: 'Never Steals Focus',
+			desc: 'CTRLpotato never interrupts your workflow. It runs silently in the background and only appears when you summon it with a keyboard shortcut — never stealing focus from your interview window.',
+			media: '/video/focus.svg',
+			mediaLabel: 'Focus protection interface'
+		},
+		{
+			title: 'Advanced Keyboard Shortcuts',
+			desc: 'Trigger screenshots, ask AI, read answers, and toggle mirror mode — all without taking your hands off the keyboard. Fully customizable hotkeys for every workflow.',
+			media: '/video/shortcuts.svg',
+			mediaLabel: 'Keyboard shortcuts cheat sheet'
+		},
+		{
+			title: 'Code Answers in Your Language',
+			desc: 'Get coding answers in your preferred programming language. CTRLpotato supports Python, JavaScript, Java, C++, Go, Rust, and 20+ more languages with syntax-aware formatting.',
+			media: '/video/code.svg',
+			mediaLabel: 'Multi-language code editor'
+		}
+	];
+
+	const faqs = [
+		{
+			q: 'What is an AI interview assistant?',
+			a: 'An AI interview assistant helps candidates understand and respond to questions during live interviews. CTRLpotato captures context from audio, selected text, and screenshots, then provides hints or structured answers in its desktop app. This category is also sometimes described as an AI interview helper or interview copilot.'
+		},
+		{
+			q: 'Can interviewers detect CTRLpotato?',
+			a: 'CTRLpotato keeps a compact, distraction-free window during calls and won’t interfere with your screen share. If you prefer, you can view answers on your phone as a second screen.'
+		},
+		{
+			q: 'How does the mobile mirroring work?',
+			a: 'When you prefer using your phone as a second screen: 1. Scan the QR code from the desktop app using your phone. 2. A live viewer opens in your mobile browser. 3. Set your phone to stay awake and lean it somewhere visible — like against your laptop. 4. CTRLpotato keeps running on your desktop — you can view answers on your phone, control the app remotely, or use keyboard shortcuts as usual. Answers update live on your phone.'
+		},
+		{
+			q: 'Is it ethical to use during interviews?',
+			a: 'Many candidates use AI tools. CTRLpotato is designed to help you stay organized and communicate more clearly, but you should only use it in interviews where external tools are allowed.'
+		},
+		{
+			q: 'How does CTRLpotato handle multi-part questions or context?',
+			a: 'CTRLpotato uses a context buffer — like a digital clipboard. Add audio, screenshots, and text snippets. Then, send it all at once with a single key to get a complete answer that considers everything.'
+		},
+		{
+			q: 'Will AI answers sound like me?',
+			a: 'Yes! CTRLpotato provides hints and full answers structured for you to adapt naturally. Uploading your resume lets the AI tailor responses to your specific experience and tone, making them sound authentic.'
+		},
+		{
+			q: 'What platforms does it work on?',
+			a: 'CTRLpotato runs on both macOS and Windows.'
+		},
+		{
+			q: 'How much does CTRLpotato cost?',
+			a: 'Sign up with Google for 10 free Ask AI answers and 20 minutes of listening. Lite is $29 per month. Pro is $69 monthly or $177 every three months. MAX is $149 per month. Sprint Pass is $39 for seven days. MAX Pass is $79 for seven days. Passes do not renew.'
+		},
+		{
+			q: 'What happens when my 7-day pass expires?',
+			a: 'Your pass ends after seven days. You keep your account and won’t be charged again. You can buy another pass or choose a subscription from your dashboard.'
+		},
+		{
+			q: 'Can I cancel or get a refund?',
+			a: 'Cancel anytime. You keep access until the end of your paid period. Passes end automatically. First paid purchase. Contact support within 7 days of your first payment. You may qualify for a refund if both apply: You used 10 or fewer paid AI answers. You had no extended transcription or Standard Autopilot sessions.'
+		}
+	];
+
+	const scrollToSection = (id: string) => {
+		const el = document.getElementById(id);
+		if (el) {
+			el.scrollIntoView({ behavior: 'smooth' });
+		}
+	};
+
+	const toggleFaq = (index: number) => {
+		openFaq = openFaq === index ? null : index;
+	};
+
 	onMount(() => {
 		if (!document.fonts || typeof document.fonts.load !== 'function') {
 			return;
@@ -11,6 +101,17 @@
 		setTimeout(() => {
 			document.documentElement.classList.remove('ctrlpotato-fonts-loading');
 		}, 3000);
+
+		// Smooth scroll for all anchor links
+		document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+			anchor.addEventListener('click', (e) => {
+				e.preventDefault();
+				const targetId = anchor.getAttribute('href')?.slice(1);
+				if (targetId) {
+					scrollToSection(targetId);
+				}
+			});
+		});
 	});
 </script>
 
@@ -342,7 +443,7 @@
 		flex: 1;
 	}
 
-	.workflow-visual video {
+	.workflow-visual img {
 		width: 100%;
 		height: auto;
 		border-radius: 20px;
@@ -509,6 +610,7 @@
 		font-weight: 600;
 		font-size: 1rem;
 		transition: all 0.2s ease;
+		cursor: pointer;
 	}
 
 	.rtai-link-button:hover {
@@ -678,11 +780,17 @@
 		padding: 32px 24px;
 		display: flex;
 		flex-direction: column;
+		transition: transform 0.2s, box-shadow 0.2s;
 	}
 
 	.pricing-card.featured {
 		border-color: #ffcf21;
 		box-shadow: 0 4px 20px rgba(255, 207, 33, 0.15);
+	}
+
+	.pricing-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 	}
 
 	.plan-name {
@@ -941,11 +1049,27 @@
 	.toggle {
 		font-size: 20px;
 		color: #777;
+		transition: transform 0.2s ease;
+	}
+
+	.toggle.open {
+		transform: rotate(45deg);
 	}
 
 	.qa-answer {
 		padding: 0 24px 20px 24px;
 		display: none;
+		border-top: 1px solid rgba(0, 0, 0, 0.06);
+	}
+
+	.qa-answer.open {
+		display: block;
+		animation: fadeIn 0.3s ease;
+	}
+
+	@keyframes fadeIn {
+		from { opacity: 0; transform: translateY(-10px); }
+		to { opacity: 1; transform: translateY(0); }
 	}
 
 	.qa-answer p {
@@ -1289,6 +1413,8 @@
 		<a href="/answer-generator" class="nav-link">Answer generator</a>
 		<a href="/reviews" class="nav-link">Reviews</a>
 		<a href="#pricing" class="nav-link">Pricing</a>
+		<a href="/mirror" class="nav-link">Mobile Mirror</a>
+		<a href="/autopilot" class="nav-link">Autopilot</a>
 	</div>
 </header>
 
@@ -1319,8 +1445,7 @@
 
 <section class="app-showcase-section">
 	<div class="app-showcase-backdrop">
-		<img class="app-demo-video" loop muted playsinline preload="none" poster="/video/app-demo-poster.svg" aria-label="CTRLpotato app demo showing real-time interview assistance" alt="CTRLpotato app demo" />
-		 />
+		<img class="app-demo-video" src="/video/app-demo-poster.svg" alt="CTRLpotato app demo showing real-time interview assistance" />
 	</div>
 	<div class="demo-value-props">
 		<h3 class="value-props-title">Real-time help, <span class="highlight">just for you.</span></h3>
@@ -1358,8 +1483,7 @@
 	<div class="workflow-grid">
 		<div class="workflow-step">
 			<div class="workflow-visual">
-				<img class="workflow-video" loop muted playsinline preload="none" poster="/video/assessment-poster.svg" aria-label="Video demonstrating online assessment workflow" alt="Online assessment workflow" />
-				 />
+				<img class="workflow-video" src="/video/assessment-poster.svg" alt="Online assessment workflow" />
 			</div>
 			<div class="workflow-description">
 				<h3>📸 Ace Online Assessments</h3>
@@ -1374,14 +1498,12 @@
 				<p class="workflow-detail">Scan a QR code to connect. Trigger screenshots, ask AI, and read answers — all from your phone.</p>
 			</div>
 			<div class="workflow-visual">
-				<img class="workflow-video" loop muted playsinline preload="none" poster="/video/mirroring-poster.svg" aria-label="Mobile mirror feature" alt="Mobile mirror" />
-				 />
+				<img class="workflow-video" src="/video/mirroring-poster.svg" alt="Mobile mirror feature" />
 			</div>
 		</div>
 		<div class="workflow-step">
 			<div class="workflow-visual">
-				<img class="workflow-video" loop muted playsinline preload="none" poster="/video/customize-poster.svg" aria-label="AI customization" alt="AI customization" />
-				 />
+				<img class="workflow-video" src="/video/customize-poster.svg" alt="AI customization" />
 			</div>
 			<div class="workflow-description">
 				<h3>Customize Your AI</h3>
@@ -1397,50 +1519,20 @@
 	<p>CTRLpotato leads this category by building the features others are still trying to figure out.</p>
 	<div class="feature-tabs">
 		<ul>
-			<li>
-				<button class="feature-tab active">
-					<div>
-						<h3 class="feature-tab-title">1. Switch Between Top-Tier AI Models</h3>
-						<p class="feature-tab-desc">
-							Switch between Claude Opus 5.5, Sonnet 5.5, GPT-5.6 Sol, GPT-4.1,
-							Gemini 3.1 Pro, Gemini 3.8 Flash, GPT OSS 120b and more. Pick the model
-							that’s best suited for speed, reasoning, or creativity, right from the app.
-						</p>
-					</div>
-				</button>
-			</li>
-			<li>
-				<button class="feature-tab">
-					<div>
-						<h3 class="feature-tab-title">2. Invisible in Task Manager &amp; Activity Monitor</h3>
-					</div>
-				</button>
-			</li>
-			<li>
-				<button class="feature-tab">
-					<div>
-						<h3 class="feature-tab-title">3. Never Steals Focus</h3>
-					</div>
-				</button>
-			</li>
-			<li>
-				<button class="feature-tab">
-					<div>
-						<h3 class="feature-tab-title">4. Advanced Keyboard Shortcuts</h3>
-					</div>
-				</button>
-			</li>
-			<li>
-				<button class="feature-tab">
-					<div>
-						<h3 class="feature-tab-title">5. Code Answers in Your Language</h3>
-					</div>
-				</button>
-			</li>
+			{#each features as feature, i}
+				<li>
+					<button class="feature-tab {activeFeature === i ? 'active' : ''}" onclick={() => { activeFeature = i; }}>
+						<div>
+							<h3 class="feature-tab-title">{feature.title}</h3>
+							<p class="feature-tab-desc">{feature.desc}</p>
+						</div>
+					</button>
+				</li>
+			{/each}
 		</ul>
 	</div>
 	<div class="feature-content">
-		<img class="feature-media" controls loop muted playsinline preload="none" src="/video/ai-engine.svg" aria-label="AI Engine" alt="AI Engine" />
+		<img class="feature-media" src={features[activeFeature].media} alt={features[activeFeature].mediaLabel} />
 	</div>
 </section>
 
@@ -1449,20 +1541,22 @@
 		<div class="rtai-content">
 			<h2>Curious how it works?</h2>
 			<p>Deep dive into how CTRLpotato's real-time AI interview assistant works — from online assessments to live coding rounds.</p>
-			<a href="#how-it-works" class="rtai-link-button">Explore Features<span class="link-arrow">→</span></a>
+			<button class="rtai-link-button" onclick={() => scrollToSection('how-it-works')}>
+				Explore Features<span class="link-arrow">→</span>
+			</button>
 		</div>
 		<div class="rtai-visual" aria-hidden="true">
 			<div class="visual-badge" aria-hidden="true">
 				<span class="badge-icon">⚡</span>
-				<span class="badge-text">2-second<br>answers</span>
+				<span class="badge-text">2-second<br/>answers</span>
 			</div>
 			<div class="visual-badge secondary" aria-hidden="true">
 				<span class="badge-icon">📱</span>
-				<span class="badge-text">Phone<br>mirroring</span>
+				<span class="badge-text">Phone<br/>mirroring</span>
 			</div>
 			<div class="visual-badge tertiary" aria-hidden="true">
 				<span class="badge-icon">🥔</span>
-				<span class="badge-text">Stays<br>discreet</span>
+				<span class="badge-text">Stays<br/>discreet</span>
 			</div>
 		</div>
 	</div>
@@ -1507,7 +1601,7 @@
 				<li class="not-included">Mobile Mirror</li>
 				<li class="not-included">Premium AI models</li>
 			</ul>
-			<button class="plan-cta secondary">Start free trial with Google →</button>
+			<button class="plan-cta secondary" onclick={() => scrollToSection('how-it-works')}>Start free trial →</button>
 		</div>
 		<div class="pricing-card featured">
 			<h3 class="plan-name">Lite</h3>
@@ -1584,7 +1678,7 @@
 			</div>
 		</div>
 		<p style="font-size: 13px; color: #565656; margin: 0 0 16px 0;">Passes do not renew.</p>
-		<a href="#" class="plan-cta secondary" style="display: inline-block;">See full feature comparison →</a>
+		<a href="/reviews" class="plan-cta secondary" style="display: inline-block;">See full feature comparison →</a>
 	</div>
 	<div class="footnotes">
 		<div><strong>Refunds</strong> — Request a refund within 7 days. See eligibility.</div>
@@ -1648,96 +1742,17 @@
 <section class="faq-section">
 	<h2>Questions you're too afraid to ask</h2>
 	<div class="faq-grid">
-		<div class="qa-item">
-			<button class="qa-question">
-				<h3>What is an AI interview assistant?</h3>
-				<span class="toggle">+</span>
-			</button>
-			<div class="qa-answer">
-				<p>An AI interview assistant helps candidates understand and respond to questions during live interviews. CTRLpotato captures context from audio, selected text, and screenshots, then provides hints or structured answers in its desktop app. This category is also sometimes described as an AI interview helper or interview copilot.</p>
+		{#each faqs as faq, i}
+			<div class="qa-item">
+				<button class="qa-question" onclick={() => toggleFaq(i)}>
+					<h3>{faq.q}</h3>
+					<span class="toggle {openFaq === i ? 'open' : ''}">{openFaq === i ? '−' : '+'}</span>
+				</button>
+				<div class="qa-answer {openFaq === i ? 'open' : ''}">
+					<p>{faq.a}</p>
+				</div>
 			</div>
-		</div>
-		<div class="qa-item">
-			<button class="qa-question">
-				<h3>Can interviewers detect CTRLpotato?</h3>
-				<span class="toggle">+</span>
-			</button>
-			<div class="qa-answer">
-				<p>CTRLpotato keeps a compact, distraction-free window during calls and won’t interfere with your screen share. If you prefer, you can view answers on your phone as a second screen.</p>
-			</div>
-		</div>
-		<div class="qa-item">
-			<button class="qa-question">
-				<h3>How does the mobile mirroring work?</h3>
-				<span class="toggle">+</span>
-			</button>
-			<div class="qa-answer">
-				<p>When you prefer using your phone as a second screen:<br />1. Scan the QR code from the desktop app using your phone.<br />2. A live viewer opens in your mobile browser.<br />3. Set your phone to stay awake and lean it somewhere visible — like against your laptop.<br />4. CTRLpotato keeps running on your desktop — you can view answers on your phone, control the app remotely, or use keyboard shortcuts as usual. Answers update live on your phone.</p>
-			</div>
-		</div>
-		<div class="qa-item">
-			<button class="qa-question">
-				<h3>Is it ethical to use during interviews?</h3>
-				<span class="toggle">+</span>
-			</button>
-			<div class="qa-answer">
-				<p>Many candidates use AI tools. CTRLpotato is designed to help you stay organized and communicate more clearly, but you should only use it in interviews where external tools are allowed.</p>
-			</div>
-		</div>
-		<div class="qa-item">
-			<button class="qa-question">
-				<h3>How does CTRLpotato handle multi-part questions or context?</h3>
-				<span class="toggle">+</span>
-			</button>
-			<div class="qa-answer">
-				<p>CTRLpotato uses a context buffer — like a digital clipboard. Add audio, screenshots, and text snippets. Then, send it all at once with a single key to get a complete answer that considers everything.</p>
-			</div>
-		</div>
-		<div class="qa-item">
-			<button class="qa-question">
-				<h3>Will AI answers sound like me?</h3>
-				<span class="toggle">+</span>
-			</button>
-			<div class="qa-answer">
-				<p>Yes! CTRLpotato provides hints and full answers structured for you to adapt naturally. Uploading your resume lets the AI tailor responses to your specific experience and tone, making them sound authentic.</p>
-			</div>
-		</div>
-		<div class="qa-item">
-			<button class="qa-question">
-				<h3>What platforms does it work on?</h3>
-				<span class="toggle">+</span>
-			</button>
-			<div class="qa-answer">
-				<p>CTRLpotato runs on both macOS and Windows.</p>
-			</div>
-		</div>
-		<div class="qa-item">
-			<button class="qa-question">
-				<h3>How much does CTRLpotato cost?</h3>
-				<span class="toggle">+</span>
-			</button>
-			<div class="qa-answer">
-				<p>Sign up with Google for 10 free Ask AI answers and 20 minutes of listening. Lite is $29 per month. Pro is $69 monthly or $177 every three months. MAX is $149 per month. Sprint Pass is $39 for seven days. MAX Pass is $79 for seven days. Passes do not renew.</p>
-			</div>
-		</div>
-		<div class="qa-item">
-			<button class="qa-question">
-				<h3>What happens when my 7-day pass expires?</h3>
-				<span class="toggle">+</span>
-			</button>
-			<div class="qa-answer">
-				<p>Your pass ends after seven days. You keep your account and won’t be charged again. You can buy another pass or choose a subscription from your dashboard.</p>
-			</div>
-		</div>
-		<div class="qa-item">
-			<button class="qa-question">
-				<h3>Can I cancel or get a refund?</h3>
-				<span class="toggle">+</span>
-			</button>
-			<div class="qa-answer">
-				<p>Cancel anytime. You keep access until the end of your paid period. Passes end automatically. First paid purchase. Contact support within 7 days of your first payment. You may qualify for a refund if both apply: You used 10 or fewer paid AI answers. You had no extended transcription or Standard Autopilot sessions.</p>
-			</div>
-		</div>
+		{/each}
 	</div>
 </section>
 
@@ -1774,9 +1789,9 @@
 			<div>
 				<h2>Product</h2>
 				<ul>
-					<li><a href="#how-it-works">How it works</a></li>
-					<li><a href="#pricing">Pricing</a></li>
-					<li><a href="/answer-generator">Answer generator</a></li>
+					<li><a href="#how-it-works" class="nav-link">How it works</a></li>
+					<li><a href="#pricing" class="nav-link">Pricing</a></li>
+					<li><a href="/answer-generator" class="nav-link">Answer generator</a></li>
 				</ul>
 			</div>
 			<div>
