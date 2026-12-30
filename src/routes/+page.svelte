@@ -3,6 +3,8 @@
 
 	let activeFeature = 0;
 	let openFaq: number | null = null;
+	let showModal: string | null = null;
+	let pricingPlan: 'lite' | 'pro' = 'lite';
 
 	const features = [
 		{
@@ -89,6 +91,14 @@
 
 	const toggleFaq = (index: number) => {
 		openFaq = openFaq === index ? null : index;
+	};
+
+	const openModal = (type: string) => {
+		showModal = type;
+	};
+
+	const closeModal = () => {
+		showModal = null;
 	};
 
 	onMount(() => {
@@ -433,6 +443,12 @@
 		display: flex;
 		align-items: center;
 		gap: 40px;
+		cursor: pointer;
+		transition: opacity 0.2s;
+	}
+
+	.workflow-step:hover {
+		opacity: 0.9;
 	}
 
 	.workflow-step:nth-child(even) {
@@ -876,6 +892,122 @@
 		border: 1px solid #141414;
 	}
 
+	.pricing-toggle {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 16px;
+		margin-bottom: 32px;
+		padding: 12px;
+		background: #fafafa;
+		border-radius: 12px;
+		border: 1px solid rgba(0, 0, 0, 0.08);
+	}
+
+	.pricing-toggle label {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 14px;
+		font-weight: 600;
+		color: #565656;
+		cursor: pointer;
+	}
+
+	.pricing-toggle input[type="radio"] {
+		display: none;
+	}
+
+	.pricing-toggle .toggle-pill {
+		display: flex;
+		background: #fff;
+		border: 1px solid rgba(0, 0, 0, 0.12);
+		border-radius: 8px;
+		padding: 4px;
+	}
+
+	.pricing-toggle .toggle-option {
+		padding: 8px 16px;
+		font-size: 13px;
+		font-weight: 600;
+		color: #999;
+		border-radius: 6px;
+		cursor: pointer;
+		transition: all 0.2s;
+	}
+
+	.pricing-toggle .toggle-option.active {
+		background: #141414;
+		color: #fff;
+	}
+
+	/* Modal */
+	.modal-overlay {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: rgba(0, 0, 0, 0.5);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		z-index: 1000;
+		z-index: 1000;
+	}
+
+	.modal {
+		background: #fff;
+		border-radius: 20px;
+		padding: 32px;
+		max-width: 500px;
+		width: 90%;
+		max-height: 90vh;
+		overflow-y: auto;
+		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+		animation: slideUp 0.3s ease;
+	}
+
+	@keyframes slideUp {
+		from { opacity: 0; transform: translateY(20px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+
+	.modal h2 {
+		font-size: 20px;
+		font-weight: 700;
+		color: #141414;
+		margin: 0 0 12px 0;
+	}
+
+	.modal p {
+		color: #565656;
+		font-size: 14px;
+		line-height: 1.6;
+		margin: 0 0 20px 0;
+	}
+
+	.modal-close {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 10px 20px;
+		background: #141414;
+		color: #fff;
+		border: none;
+		border-radius: 8px;
+		font-size: 14px;
+		font-weight: 600;
+		cursor: pointer;
+		width: 100%;
+		justify-content: center;
+	}
+
+	.modal-close:hover {
+		opacity: 0.9;
+	}
+
+	/* Footnotes */
 	.footnotes {
 		margin-top: 40px;
 		max-width: 800px;
@@ -1429,7 +1561,7 @@
 		coding screens, and online assessments.
 	</p>
 	<div class="cta-container">
-		<button class="cta-button">
+		<button class="cta-button" onclick={() => scrollToSection('pricing')}>
 			<span class="btn-text">Ace Your Next Interview<span class="chip">🎁 Free trial with Google</span></span>
 			<span class="btn-arrow">→</span>
 		</button>
@@ -1481,7 +1613,7 @@
 		Deep dive into how CTRLpotato works — from online assessments to live coding rounds.
 	</p>
 	<div class="workflow-grid">
-		<div class="workflow-step">
+		<div class="workflow-step" onclick={() => openModal('assessment')}>
 			<div class="workflow-visual">
 				<img class="workflow-video" src="/video/assessment-poster.svg" alt="Online assessment workflow" />
 			</div>
@@ -1491,7 +1623,7 @@
 				<p class="workflow-detail">Works with LeetCode, HackerRank, CodeSignal, TestGorilla, and more.</p>
 			</div>
 		</div>
-		<div class="workflow-step">
+		<div class="workflow-step" onclick={() => openModal('mirror')}>
 			<div class="workflow-description">
 				<h3>📱 Go Stealth with Mobile Mirror</h3>
 				<p>Hide the desktop app completely and control everything from your phone. Answers appear in real time — nothing shows on your shared screen.</p>
@@ -1501,7 +1633,7 @@
 				<img class="workflow-video" src="/video/mirroring-poster.svg" alt="Mobile mirror feature" />
 			</div>
 		</div>
-		<div class="workflow-step">
+		<div class="workflow-step" onclick={() => openModal('customize')}>
 			<div class="workflow-visual">
 				<img class="workflow-video" src="/video/customize-poster.svg" alt="AI customization" />
 			</div>
@@ -1590,63 +1722,77 @@
 <section id="pricing">
 	<h2>Pricing</h2>
 	<p>Start free. Pay when the interview gets real. Choose a subscription for your job search or a one-time pass for interview week.</p>
+	<div class="pricing-toggle">
+		<label class="pricing-toggle-label">
+			<input type="radio" name="plan-type" value="lite" checked onchange={() => pricingPlan = 'lite'} />
+			<div class="toggle-pill">
+				<div class="toggle-option {pricingPlan === 'lite' ? 'active' : ''}">Lite</div>
+				<div class="toggle-option {pricingPlan === 'pro' ? 'active' : ''}">Pro</div>
+			</div>
+		</label>
+	</div>
 	<div class="pricing-grid">
-		<div class="pricing-card">
-			<h3 class="plan-name">Free</h3>
-			<p class="plan-description">Try CTRLpotato for free — 10 Ask AI answers and 20 minutes of listening. No credit card needed.</p>
-			<ul class="plan-features">
-				<li>10 Ask AI answers</li>
-				<li>20 minutes of live transcription</li>
-				<li class="not-included">Autopilot</li>
-				<li class="not-included">Mobile Mirror</li>
-				<li class="not-included">Premium AI models</li>
-			</ul>
-			<button class="plan-cta secondary" onclick={() => scrollToSection('how-it-works')}>Start free trial →</button>
-		</div>
-		<div class="pricing-card featured">
-			<h3 class="plan-name">Lite</h3>
-			<p class="plan-price">$29</p>
-			<p class="plan-billing">/mo Billed monthly. Cancel anytime.</p>
-			<p class="plan-description">Get help on demand while you prepare.</p>
-			<ul class="plan-features">
-				<li>Ask AI about a screenshot, text or audio</li>
-				<li>Ask AI on standard models without spending premium credits</li>
-				<li>30 hours of live transcription per month</li>
-				<li>Personalize answers with your resume and review session debriefs</li>
-				<li class="not-included">Autopilot</li>
-				<li class="not-included">Mobile Mirror</li>
-				<li class="not-included">Premium AI models</li>
-			</ul>
-			<button class="plan-cta">Start Lite — $29/mo →</button>
-		</div>
-		<div class="pricing-card">
-			<h3 class="plan-name">Pro</h3>
-			<p class="plan-price">$59</p>
-			<p class="plan-billing">/mo $69 — $177 billed quarterly. Cancel anytime.</p>
-			<p class="plan-description">Get hands-free answers as questions come up.</p>
-			<ul class="plan-features">
-				<li>Everything in Lite, plus automatic answers and follow-ups</li>
-				<li>2 hours of Advanced Autopilot for full answers and code each month</li>
-				<li>180 monthly credits for premium Ask AI models</li>
-				<li>Read answers and control the app from your phone</li>
-				<li>60 hours per month for Standard Autopilot and live transcription combined</li>
-			</ul>
-			<button class="plan-cta">Start Pro — $59/mo →</button>
-		</div>
-		<div class="pricing-card">
-			<h3 class="plan-name">MAX</h3>
-			<p class="plan-price">$149</p>
-			<p class="plan-billing">/mo Billed monthly. Cancel anytime.</p>
-			<p class="plan-description">AI assistance that understands more than just the conversation.</p>
-			<ul class="plan-features">
-				<li>Advanced Autopilot sees and understands your screen in real time</li>
-				<li>Get live feedback on factual or technical mistakes</li>
-				<li>Follow accents and noisy conversations more accurately in 32 languages</li>
-				<li>4 hours of faster Advanced Autopilot per month</li>
-				<li>430 monthly credits for premium Ask AI models</li>
-			</ul>
-			<button class="plan-cta">Start MAX — $149/mo →</button>
-		</div>
+		{#if pricingPlan === 'lite'}
+			<div class="pricing-card">
+				<h3 class="plan-name">Lite</h3>
+				<p class="plan-price">$29</p>
+				<p class="plan-billing">/mo Billed monthly. Cancel anytime.</p>
+				<p class="plan-description">Get help on demand while you prepare.</p>
+				<ul class="plan-features">
+					<li>Ask AI about a screenshot, text or audio</li>
+					<li>Ask AI on standard models without spending premium credits</li>
+					<li>30 hours of live transcription per month</li>
+					<li>Personalize answers with your resume and review session debriefs</li>
+					<li class="not-included">Autopilot</li>
+					<li class="not-included">Mobile Mirror</li>
+					<li class="not-included">Premium AI models</li>
+				</ul>
+				<button class="plan-cta">Start Lite — $29/mo →</button>
+			</div>
+			<div class="pricing-card">
+				<h3 class="plan-name">Pro</h3>
+				<p class="plan-price">$59</p>
+				<p class="plan-billing">/mo $69 — $177 billed quarterly. Cancel anytime.</p>
+				<p class="plan-description">Get hands-free answers as questions come up.</p>
+				<ul class="plan-features">
+					<li>Everything in Lite, plus automatic answers and follow-ups</li>
+					<li>2 hours of Advanced Autopilot for full answers and code each month</li>
+					<li>180 monthly credits for premium Ask AI models</li>
+					<li>Read answers and control the app from your phone</li>
+					<li>60 hours per month for Standard Autopilot and live transcription combined</li>
+				</ul>
+				<button class="plan-cta">Start Pro — $59/mo →</button>
+			</div>
+		{:else}
+			<div class="pricing-card">
+				<h3 class="plan-name">Pro</h3>
+				<p class="plan-price">$59</p>
+				<p class="plan-billing">/mo $69 — $177 billed quarterly. Cancel anytime.</p>
+				<p class="plan-description">Get hands-free answers as questions come up.</p>
+				<ul class="plan-features">
+					<li>Everything in Lite, plus automatic answers and follow-ups</li>
+					<li>2 hours of Advanced Autopilot for full answers and code each month</li>
+					<li>180 monthly credits for premium Ask AI models</li>
+					<li>Read answers and control the app from your phone</li>
+					<li>60 hours per month for Standard Autopilot and live transcription combined</li>
+				</ul>
+				<button class="plan-cta">Start Pro — $59/mo →</button>
+			</div>
+			<div class="pricing-card featured">
+				<h3 class="plan-name">MAX</h3>
+				<p class="plan-price">$149</p>
+				<p class="plan-billing">/mo Billed monthly. Cancel anytime.</p>
+				<p class="plan-description">AI assistance that understands more than just the conversation.</p>
+				<ul class="plan-features">
+					<li>Advanced Autopilot sees and understands your screen in real time</li>
+					<li>Get live feedback on factual or technical mistakes</li>
+					<li>Follow accents and noisy conversations more accurately in 32 languages</li>
+					<li>4 hours of faster Advanced Autopilot per month</li>
+					<li>430 monthly credits for premium Ask AI models</li>
+				</ul>
+				<button class="plan-cta">Start MAX — $149/mo →</button>
+			</div>
+		{/if}
 	</div>
 	<div class="pricing-card">
 		<h3 class="plan-name">7-day passes</h3>
@@ -1696,10 +1842,12 @@
 		</div>
 		<div class="review-library-intro">
 			<p>We install competing desktop apps, rerun the same scenarios, and document what worked and what failed with screenshots and videos.</p>
-			<a href="/reviews">Browse all reviews and methodology →</a>
+			<button class="review-library-intro a" onclick={() => scrollToSection('review-library')}>
+				Browse all reviews and methodology →
+			</button>
 		</div>
 	</div>
-	<div class="review-library-grid">
+	<div class="review-library-grid" id="review-library">
 		<a href="/reviews/cluely" class="review-library-card">
 			<span class="review-card-label">Review &amp; alternative</span>
 			<h3>Cluely</h3>
@@ -1759,7 +1907,7 @@
 <section class="final-cta">
 	<h2>Stop bombing interviews you should be acing</h2>
 	<p>Join the candidates already winning interviews with CTRLpotato.</p>
-	<button class="cta-button pulse">
+	<button class="cta-button pulse" onclick={() => scrollToSection('pricing')}>
 		<span class="btn-text">🥔 Download CTRLpotato Now</span>
 		<span class="btn-arrow">→</span>
 	</button>
@@ -1824,3 +1972,43 @@
 		</div>
 	</div>
 </footer>
+
+{#if showModal}
+	<div class="modal-overlay" onclick={closeModal}>
+		<div class="modal" onclick={(e) => e.stopPropagation()}>
+			{#if showModal === 'assessment'}
+				<h2>Ace Online Assessments</h2>
+				<p>Screenshot any coding problem or assessment question — full screen or just the part you need. Hit one key and CTRLpotato generates a detailed solution instantly. Works seamlessly with LeetCode, HackerRank, CodeSignal, TestGorilla, and all major assessment platforms.</p>
+				<p style="margin-top: 16px;"><strong>How it works:</strong></p>
+				<ol style="margin: 0; padding-left: 20px; color: #565656; font-size: 14px;">
+					<li>Highlight or screenshot the problem on your screen</li>
+					<li>Hit your custom hotkey to send it to CTRLpotato</li>
+					<li>Get a detailed solution with step-by-step explanation</li>
+					<li>Copy and paste your answer with confidence</li>
+				</ol>
+			{:else if showModal === 'mirror'}
+				<h2>Mobile Mirror</h2>
+				<p>Use your phone as a private second screen during interviews. CTRLpotato runs on your desktop while answers appear on your phone — nothing shows on your shared screen.</p>
+				<p style="margin-top: 16px;"><strong>How it works:</strong></p>
+				<ol style="margin: 0; padding-left: 20px; color: #565656; font-size: 14px;">
+					<li>Scan the QR code from the desktop app with your phone</li>
+					<li>A live viewer opens in your mobile browser — no app installation needed</li>
+					<li>Set your phone to stay awake and lean it against your laptop</li>
+					<li>View answers on your phone, control the app remotely, or use keyboard shortcuts</li>
+				</ol>
+			{:else if showModal === 'customize'}
+				<h2>Customize Your AI</h2>
+				<p>Tailor CTRLpotato to your specific interview needs. Upload your resume, job description, or prep notes to give the AI context about your background and target role.</p>
+				<p style="margin-top: 16px;"><strong>Customization options:</strong></p>
+				<ol style="margin: 0; padding-left: 20px; color: #565656; font-size: 14px;">
+					<li>Upload your resume — the AI tailors answers to your experience</li>
+					<li>Add your job description for role-specific responses</li>
+					<li>Add custom instructions to steer how the AI answers</li>
+					<li>Replace built-in prompts entirely with your own</li>
+					<li>Save multiple contexts for different interview types</li>
+				</ol>
+			{/if}
+			<button class="modal-close" onclick={closeModal}>Got it</button>
+		</div>
+	</div>
+{/if}
